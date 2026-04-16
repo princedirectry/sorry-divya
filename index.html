@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,108 +7,81 @@
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb);
-    background-size: 600% 600%;
-    animation: gradientBG 10s ease infinite;
     overflow: hidden;
-}
-@keyframes gradientBG {
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
-}
-.container {
-    text-align: center;
-    background: rgba(255,255,255,0.9);
-    padding: 25px;
-    border-radius: 20px;
-    margin: 100px auto;
-    width: 320px;
-}
-img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-}
-button {
-    margin: 8px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 10px;
-    background: #ff4d6d;
-    color: white;
-    cursor: pointer;
-}
-#noBtn { position: absolute; }
-.hidden { display: none; }
-</style>
+}/* FIXED background slideshow */ .bg { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; background-size: cover; background-position: center; animation: fade 12s infinite; }
+
+@keyframes fade { 0% {background-image: url('photo1.jpg');} 25% {background-image: url('photo2.jpg');} 50% {background-image: url('photo3.jpg');} 75% {background-image: url('photo4.jpg');} 100% {background-image: url('photo1.jpg');} }
+
+.container { max-width: 90%; margin: 40px auto; text-align: center; background: rgba(255,255,255,0.85); padding: 20px; border-radius: 20px; }
+
+img.main { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
+
+button { margin: 8px; padding: 10px 16px; border: none; border-radius: 10px; background: #ff4d6d; color: white; }
+
+#noBtn { position: absolute; } .hidden { display: none; } </style>
+
 </head>
-<body onclick="startMusic()">
+<body><div class="bg"></div><div class="container">
+    <img class="main" src="divya.jpg">
+    <h2>I'm Soory Divya 😔❤️</h2><p id="text">Divya... sach me sorry yaar 🥺 Please forgive me ❤️</p>
 
-<div class="container">
-    <img src="divya.jpg">
-    <h2>I'm Soory Divya 😔❤️</h2>
+<button onclick="yesClick()">Yes 💕</button>
+<button id="noBtn" onclick="noClick()">No 😢</button>
+<br>
+<button onclick="toggleMusic()">🔊 Music ON/OFF</button>
 
-    <p id="text"></p>
-
-    <button onclick="yesClick()">Yes 💕</button>
-    <button id="noBtn" onmouseover="moveNo()">No 😢</button>
-    <br>
-    <button onclick="toggleMusic()">🔊 Music ON/OFF</button>
-
-    <div class="hidden" id="msg">
-        💖 Thank you Divya 💖<br>
-        I love you sooo much ❤️
-    </div>
+<div class="hidden" id="msg">
+    💖 Thank you Divya 💖<br>I love you sooo much ❤️
 </div>
 
-<!-- MUSIC -->
-<audio id="bgMusic" loop>
+</div><!-- FIXED MUSIC --><audio id="bgMusic" loop>
   <source src="song.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-let musicStarted = false;
-
-function startMusic(){
-    if(!musicStarted){
+</audio><script>
+// FIX: force music on first tap
+let started = false;
+document.body.addEventListener("click", function () {
+    if (!started) {
         document.getElementById("bgMusic").play();
-        musicStarted = true;
+        started = true;
     }
-}
+});
 
 function toggleMusic(){
-    let music = document.getElementById("bgMusic");
-    if(music.paused){
-        music.play();
-    } else {
-        music.pause();
-    }
+ let m=document.getElementById("bgMusic");
+ if(m.paused) m.play(); else m.pause();
 }
-
-// typing
-let text = "Divya... I'm really sorry 🥺 Please forgive me ❤️";
-let i = 0;
-function type(){
-    if(i < text.length){
-        document.getElementById("text").innerHTML += text.charAt(i);
-        i++;
-        setTimeout(type, 40);
-    }
-}
-type();
 
 function yesClick(){
-    document.getElementById('msg').style.display='block';
+ document.getElementById('msg').style.display='block';
+}
+
+let noCount=0;
+let messages=[
+"Please na Divya 😭 ek baar maaf kar do",
+"Sach me galti ho gayi yaar 🥺",
+"Main sudhar jaunga pakka ❤️",
+"Tum bina sab kuch boring lagta hai 💔",
+"Gussa mat ho na please 😞",
+"Main tumhe hurt nahi karna chahta tha 😭",
+"Ek last chance de do please 🙏",
+"Tum meri sab kuch ho 💖",
+"I really love you yaar 💞",
+"Ab nahi bolunga aise kabhi 😭",
+"Please maan jao na 🥺",
+"Last try 😭 please forgive me ❤️"
+];
+
+function noClick(){
+ document.getElementById("text").innerText=messages[noCount];
+ noCount=(noCount+1)%messages.length;
+ moveNo();
 }
 
 function moveNo(){
-    let btn = document.getElementById('noBtn');
-    btn.style.top = Math.random()*80 + "%";
-    btn.style.left = Math.random()*80 + "%";
+ let btn=document.getElementById('noBtn');
+ btn.style.top=Math.random()*80+"%";
+ btn.style.left=Math.random()*80+"%";
 }
-</script>
-
-</body>
+</script></body>
 </html>
 
